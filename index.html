@@ -1,0 +1,196 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tanushree K | Portfolio</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Navigation -->
+    <header>
+        <div class="logo"> &lt;/&gt; <span>Portfolio</span></div>
+
+        <nav>
+            <a href="#home" class="active">Home</a>
+            <a href="#about">About</a>
+            <a href="#skills">Skills</a>
+            <a href="#projects">Projects</a>
+            <a href="#contact">Contact</a>
+        </nav>
+    </header>
+
+    <!-- Introduction -->
+    <section class="hero" id="home">
+
+        <div class="intro">
+            <h2>Hello, I'm</h2>
+            <h1>Tanushree<span>.K</span></h1>
+            <h3>Aspiring <span>Data Science</span> Engineer</h3>
+
+            <div class="line"></div>
+
+            <p>
+                A passionate 3rd Year B.Tech student in CSE – Data Science,
+                with a keen interest in Data Structures, Machine Learning
+                and building innovative solutions.
+            </p>
+
+            <a href="#about" class="about-btn">👤 About Me →</a>
+        </div>
+
+        <div class="photo">
+            <img src="photo.png" alt="Tanushree">
+        </div>
+
+    </section>
+
+    <!-- Portfolio Cards -->
+    <section class="cards">
+
+        <div class="card" id="about">
+            <h2>👤 &nbsp; About Me</h2>
+            <p>
+    I enjoy learning new things, solving problems, and turning ideas into practical solutions. I'm always eager to grow and improve.
+</p>
+
+        </div>
+
+        <div class="card" id="skills">
+            <h2>⭐ &nbsp; Skills</h2>
+
+            <div class="skills">
+                <span>〈/〉 C</span>
+                <span>⚙️ C++</span>
+                <span>🐍 Python – Intermediate</span>
+                <span>🌐 HTML</span>
+                <span>🎨 CSS</span>
+                <span>🟨 JavaScript – Basic</span>
+                <span>🗄️ SQL – Intermediate</span>
+            </div>
+        </div>
+
+        <div class="card" id="projects">
+    <h2>📁 &nbsp; Projects</h2>
+
+    <div class="project">
+        <div>
+            <b>Techcare</b>
+            <p>C, Data Structures</p>
+        </div>
+        <a href="#techcare-details" class="arrow"
+           onclick="toggleTechcare(event)">→</a>
+    </div>
+
+    <div class="project">
+    <div>
+        <b>Phishing Detection</b>
+        <p>Python</p>
+    </div>
+    <a href="#phishing-details" class="arrow"
+       onclick="togglePhishing(event)">→</a>
+</div>
+    </div>
+</div>
+
+        <div class="card" id="contact">
+            <h2>📬 &nbsp; Contact</h2>
+
+            <p>📧 &nbsp; tanushreesjbit@gmail.com</p>
+            <p>
+    🔗 &nbsp;
+    <a href="https://www.linkedin.com/in/tanushree-k-044864338/"
+       target="_blank">
+       LinkedIn
+    </a>
+</p>
+            <p>
+    📂 &nbsp;
+    <a href="https://github.com/TANUSHREE-K-22" target="_blank">
+        GitHub
+    </a>
+</p>
+        </div>
+
+    </section>
+    <!-- Techcare Project Details -->
+<section class="project-details" id="techcare-details">
+    <div class="details-card">
+        <h2>Techcare</h2>
+        <h3>Customer Service Management System</h3>
+
+        <p>
+            A C-based application designed to manage customer
+            records, support tickets, device exchanges and feedback.
+        </p>
+
+        <h3>Key Features</h3>
+        <ul>
+            <li>Customer Registration and Management</li>
+            <li>Priority-Based Ticket Handling</li>
+            <li>Device Exchange Management</li>
+            <li>Resolved Ticket History</li>
+            <li>Customer Feedback System</li>
+        </ul>
+
+        <h3>Data Structures Used</h3>
+        <div class="skills">
+            <span>Binary Search Tree</span>
+            <span>Stack</span>
+            <span>Linked List</span>
+            <span>Priority Queue</span>
+            <span>Deque</span>
+        </div>
+
+        <button onclick="toggleTechcare()" class="close-details">
+            Close Details
+        </button>
+    </div>
+</section>
+<section class="project-details" id="phishing-details">
+    <div class="details-card">
+        <h2>Phishing Detection</h2>
+        <h3>Phishing URL Detection System</h3>
+
+        <p>
+            A Python-based application that analyzes URLs using
+            multiple security checks to identify potentially
+            suspicious and phishing websites.
+        </p>
+
+        <h3>Key Features</h3>
+        <ul>
+            <li>HTTPS Security Checking</li>
+            <li>IP Address Detection</li>
+            <li>Suspicious Keyword Detection</li>
+            <li>Fake Brand Usage Detection</li>
+            <li>Suspicious Domain Extension Detection</li>
+            <li>URL Length and Special Character Analysis</li>
+            <li>Risk Score-Based Classification</li>
+        </ul>
+
+        <h3>Technologies Used</h3>
+        <div class="skills">
+            <span>Python</span>
+            <span>Regular Expressions</span>
+            <span>URL Parsing</span>
+        </div>
+
+        <button onclick="togglePhishing()" class="close-details">
+            Close Details
+        </button>
+    </div>
+</section>
+
+    <!-- Footer -->
+    <footer>
+        <span></span>
+        © 2026 Tanushree.K &nbsp; | &nbsp; All Rights Reserved
+        <span></span>
+    </footer>
+<script src="script.js"></script>
+</body>
+
+</html>

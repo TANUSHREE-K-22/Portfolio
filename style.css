@@ -1,0 +1,564 @@
+
+/* =================================
+   TANUSHREE K - PORTFOLIO
+   Dark + Lavender Theme
+================================= */
+
+/* RESET */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    color: #F5F0FA;
+    background:
+        radial-gradient(
+            ellipse 85% 25% at 50% 0%,
+            rgba(91, 0, 150, 0.72),
+            transparent 75%
+        ),
+        radial-gradient(
+            ellipse 42% 48% at 100% 100%,
+            rgba(105, 0, 190, 0.82),
+            transparent 75%
+        ),
+        #05030A;
+    min-height: 100vh;
+    padding: 0 4%;
+    overflow-x: hidden;
+}
+
+/* =================================
+   HEADER
+================================= */
+
+header {
+    min-height: 76px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 6%;
+    border-bottom: 1px solid rgba(190, 145, 230, 0.2);
+    background: rgba(10, 6, 17, 0.45);
+}
+
+.logo {
+    font-size: 34px;
+    font-weight: 700;
+    color: #C9A5F5;
+}
+
+.logo span {
+    color: #FFFFFF;
+    font-size: 24px;
+    margin-left: 10px;
+}
+
+nav {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+nav a {
+    color: #E5DDED;
+    text-decoration: none;
+    font-size: 15px;
+    padding: 9px 17px;
+    border-radius: 25px;
+    transition: 0.3s ease;
+}
+
+nav a:hover,
+nav .active {
+    color: #D8B8FF;
+    background: rgba(190, 145, 230, 0.10);
+    border: 1px solid rgba(190, 145, 230, 0.45);
+}
+
+/* =================================
+   HERO SECTION
+================================= */
+
+.hero {
+    min-height: 430px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 40px;
+    padding: 45px 8%;
+    position: relative;
+}
+
+.intro {
+    width: 60%;
+}
+
+.intro h2 {
+    font-size: 32px;
+    color: #C8A2F0;
+    font-weight: 500;
+    margin-bottom: 5px;
+}
+
+.intro h1 {
+    font-size: clamp(42px, 5.5vw, 68px);
+    line-height: 1.15;
+    font-weight: 750;
+    margin-bottom: 10px;
+}
+
+.intro h1 span {
+    color: #C69AF4;
+}
+
+.intro h3 {
+    font-size: 23px;
+    font-weight: 500;
+    color: #E4D9F0;
+    margin-bottom: 20px;
+}
+
+.intro h3 span {
+    color: #C69AF4;
+}
+
+.line {
+    width: 65px;
+    height: 3px;
+    background: #C69AF4;
+    border-radius: 10px;
+    margin-bottom: 20px;
+}
+
+.intro p {
+    max-width: 540px;
+    color: #C9C0D2;
+    font-size: 17px;
+    line-height: 1.8;
+    margin-bottom: 25px;
+}
+
+/* BUTTON */
+
+.about-btn {
+    display: inline-block;
+    text-decoration: none;
+    color: #160D20;
+    background: #C9A5F5;
+    padding: 12px 27px;
+    border-radius: 30px;
+    font-size: 15px;
+    font-weight: 650;
+    border: 1px solid #DCC5FA;
+    transition: 0.3s ease;
+}
+
+.about-btn:hover {
+    background: #E0CAFF;
+    transform: translateY(-3px);
+    box-shadow: 0 5px 20px rgba(190, 145, 230, 0.25);
+}
+
+/* =================================
+   PROFILE PHOTO
+================================= */
+
+.photo {
+    width: 260px;
+    height: 260px;
+    flex-shrink: 0;
+    padding: 6px;
+    margin-right: 5%;
+    border: 2px solid #C69AF4;
+    border-radius: 50%;
+    overflow: hidden;
+    background: #171020;
+    box-shadow: 0 0 28px rgba(160, 90, 220, 0.25);
+}
+
+.photo img {
+    width: 100%;
+    height: 100%;
+    display: block;
+    border-radius: 50%;
+    object-fit: cover;
+    object-position: center;
+}
+
+/* =================================
+   CARDS
+================================= */
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+    padding: 10px 1% 35px;
+}
+
+.card {
+    min-width: 0;
+    min-height: 185px;
+    padding: 27px 30px;
+    border: 1px solid rgba(190, 145, 230, 0.28);
+    border-radius: 17px;
+    background:
+        linear-gradient(
+            135deg,
+            rgba(35, 23, 49, 0.96),
+            rgba(13, 9, 19, 0.96)
+        );
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.22);
+    transition: 0.3s ease;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    border-color: rgba(198, 154, 244, 0.7);
+    box-shadow: 0 10px 30px rgba(130, 70, 180, 0.13);
+}
+
+.card h2 {
+    color: #D8BAF5;
+    font-size: 24px;
+    margin-bottom: 16px;
+    font-weight: 650;
+}
+
+.card p {
+    color: #D1C8DA;
+    font-size: 16px;
+    line-height: 1.7;
+}
+
+/* =================================
+   SKILLS
+================================= */
+
+.skills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 11px;
+}
+
+.skills span {
+    display: inline-block;
+    padding: 8px 16px;
+    font-size: 14px;
+    color: #E2D2F5;
+    background: rgba(170, 125, 210, 0.10);
+    border: 1px solid rgba(190, 145, 230, 0.38);
+    border-radius: 25px;
+    transition: 0.3s ease;
+}
+
+.skills span:hover {
+    color: #160D20;
+    background: #C9A5F5;
+}
+
+/* =================================
+   PROJECTS
+================================= */
+
+.project {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 12px 5px;
+    margin-bottom: 5px;
+    border-bottom: 1px solid rgba(190, 145, 230, 0.15);
+}
+
+.project:last-child {
+    border-bottom: none;
+}
+
+.project b {
+    color: #F1E9F8;
+    font-size: 17px;
+}
+
+.project p {
+    color: #BFB3CC;
+    font-size: 14px;
+}
+
+.arrow {
+    width: 36px;
+    height: 36px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #D8B8FF;
+    text-decoration: none;
+    border: 1px solid #A982D0;
+    border-radius: 50%;
+    transition: 0.3s ease;
+}
+
+.arrow:hover {
+    color: #160D20;
+    background: #C9A5F5;
+}
+
+/* =================================
+   CONTACT
+================================= */
+
+#contact a {
+    color: #D5B4F7;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+#contact a:hover {
+    color: #FFFFFF;
+}
+
+/* =================================
+   FOOTER
+================================= */
+
+footer {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+    padding: 25px 5%;
+    color: #BDB1C9;
+    font-size: 14px;
+    border-top: 1px solid rgba(190, 145, 230, 0.2);
+}
+
+footer span {
+    height: 1px;
+    flex: 1;
+    background: rgba(190, 145, 230, 0.45);
+}
+
+/* =================================
+   TABLET
+================================= */
+
+@media (max-width: 1000px) {
+    header {
+        padding: 0 3%;
+    }
+
+    nav {
+        gap: 3px;
+    }
+
+    nav a {
+        padding: 8px 11px;
+        font-size: 14px;
+    }
+
+    .hero {
+        padding: 40px 4%;
+    }
+
+    .intro {
+        width: 65%;
+    }
+
+    .photo {
+        width: 220px;
+        height: 220px;
+        margin-right: 2%;
+    }
+
+    .card {
+        padding: 23px;
+    }
+}
+
+/* =================================
+   MOBILE
+================================= */
+
+@media (max-width: 700px) {
+
+    body {
+        padding: 0 4%;
+    }
+
+    header {
+        padding: 18px 0;
+        flex-direction: column;
+        gap: 14px;
+    }
+
+    .logo {
+        font-size: 29px;
+    }
+
+    .logo span {
+        font-size: 21px;
+    }
+
+    nav {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 4px;
+    }
+
+    nav a {
+        font-size: 12px;
+        padding: 7px 10px;
+    }
+
+    .hero {
+        min-height: auto;
+        padding: 40px 2%;
+        flex-direction: column-reverse;
+        text-align: center;
+        gap: 25px;
+    }
+
+    .intro {
+        width: 100%;
+    }
+
+    .intro h2 {
+        font-size: 26px;
+    }
+
+    .intro h1 {
+        font-size: 39px;
+        white-space: normal;
+    }
+
+    .intro h3 {
+        font-size: 19px;
+    }
+
+    .intro p {
+        font-size: 15px;
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .line {
+        margin: 12px auto 18px;
+    }
+
+    .photo {
+        width: 190px;
+        height: 190px;
+        margin: 0;
+    }
+
+    .cards {
+        grid-template-columns: 1fr;
+        gap: 16px;
+        padding: 5px 0 25px;
+    }
+
+    .card {
+        min-height: auto;
+        padding: 23px;
+    }
+
+    .card h2 {
+        font-size: 21px;
+    }
+
+    .card p {
+        font-size: 15px;
+    }
+
+    .skills span {
+        font-size: 13px;
+        padding: 7px 13px;
+    }
+
+    footer {
+        gap: 9px;
+        padding: 20px 0;
+        font-size: 11px;
+    }
+}
+
+/* SMALL PHONES */
+
+@media (max-width: 380px) {
+    .intro h1 {
+        font-size: 33px;
+    }
+
+    .photo {
+        width: 165px;
+        height: 165px;
+    }
+
+    .card {
+        padding: 18px;
+    }
+}
+
+/* TECHCARE DETAILS */
+
+.project-details {
+    display: none;
+    width: 90%;
+    max-width: 1000px;
+    margin: 30px auto;
+}
+
+.project-details.show {
+    display: block;
+}
+
+.details-card {
+    background: linear-gradient(135deg, #231731, #0d0913);
+    border: 1px solid rgba(190, 145, 230, 0.4);
+    border-radius: 17px;
+    padding: 30px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+}
+
+.details-card h2 {
+    color: #D8BAF5;
+    margin-bottom: 10px;
+}
+
+.details-card h3 {
+    color: #C5A1F5;
+    margin-top: 20px;
+}
+
+.details-card p,
+.details-card li {
+    color: #D1C8DA;
+    line-height: 1.8;
+}
+
+.details-card ul {
+    padding-left: 22px;
+}
+
+.close-details {
+    margin-top: 25px;
+    padding: 10px 22px;
+    background: transparent;
+    border: 1px solid #B78AFF;
+    border-radius: 8px;
+    color: white;
+    cursor: pointer;
+}
+
+.close-details:hover {
+    background: #7650A5;
+}
