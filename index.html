@@ -4,75 +4,116 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#05030A">
     <title>Tanushree K | Portfolio</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-    <!-- Navigation -->
+    <!-- NAVIGATION -->
     <header>
-        <div class="logo"> &lt;/&gt; <span>Portfolio</span></div>
+        <a class="logo" href="#home">&lt;/&gt; <span>Portfolio</span></a>
 
-        <nav>
+        <button class="menu-toggle" id="menuToggle"
+                aria-label="Open navigation" aria-expanded="false">
+            ☰
+        </button>
+
+        <nav id="mainNav">
             <a href="#home" class="active">Home</a>
             <a href="#about">About</a>
             <a href="#skills">Skills</a>
             <a href="#projects">Projects</a>
+            <a href="#certifications">Certifications</a>
+            <a href="#hobbies">Hobbies</a>
+            <a href="#education">Education</a>
             <a href="#contact">Contact</a>
         </nav>
+
+        <div class="header-tools">
+            <button class="icon-btn" id="findToggle"
+                    aria-label="Find on page" title="Find on page">⌕</button>
+            <button class="icon-btn" id="themeToggle"
+                    aria-label="Switch color theme" title="Switch theme">☀</button>
+        </div>
     </header>
 
-    <!-- Introduction -->
-    <section class="hero" id="home">
+    <!-- FIND ON PAGE -->
+    <div class="find-panel" id="findPanel" hidden>
+        <label for="pageSearch">Find a section or keyword</label>
 
-        <div class="intro">
-            <h2>Hello, I'm</h2>
-            <h1>Tanushree<span>.K</span></h1>
-            <h3>Aspiring <span>Data Science</span> Engineer</h3>
-
-            <div class="line"></div>
-
-            <p>
-                A passionate 3rd Year B.Tech student in CSE – Data Science,
-                with a keen interest in Data Structures, Machine Learning
-                and building innovative solutions.
-            </p>
-
-            <a href="#about" class="about-btn">👤 About Me →</a>
+        <div class="find-row">
+            <input type="search" id="pageSearch"
+                   placeholder="Try projects, hobbies, Python..."
+                   autocomplete="off">
+            <button id="findClose" class="small-btn" type="button">
+                Close
+            </button>
         </div>
 
-        <div class="photo">
-            <img src="photo.png" alt="Tanushree">
-        </div>
+        <p id="searchStatus" aria-live="polite"></p>
+        <div id="searchResults" class="search-results"></div>
+    </div>
 
-    </section>
+    <main>
 
-    <!-- Portfolio Cards -->
-    <section class="cards">
+        <!-- HOME -->
+        <section class="hero" id="home"
+                 data-search="home introduction tanushree data science engineer">
 
-        <div class="card" id="about">
-            <h2>👤 &nbsp; About Me</h2>
-            <p>
-    I enjoy learning new things, solving problems, and turning ideas into practical solutions. I'm always eager to grow and improve.
-</p>
+            <div class="intro">
+                <h2>Hello, I'm</h2>
+                <h1>Tanushree<span>.K</span></h1>
+                <h3>Aspiring <span>Data Science</span> Engineer</h3>
 
-        </div>
+                <div class="line"></div>
 
-        <div class="card" id="skills">
-            <h2>⭐ &nbsp; Skills</h2>
+                <p>
+                    A passionate 3rd Year (CSE – Data Science)B.Tech student SJBIT,
+                    with a keen interest in Data Structures, Machine Learning
+                    and building innovative solutions.
+                </p>
 
-            <div class="skills">
-                <span>〈/〉 C</span>
-                <span>⚙️ C++</span>
-                <span>🐍 Python – Intermediate</span>
-                <span>🌐 HTML</span>
-                <span>🎨 CSS</span>
-                <span>🟨 JavaScript – Basic</span>
-                <span>🗄️ SQL – Intermediate</span>
+                <a href="#about" class="about-btn">👤 About Me →</a>
             </div>
-        </div>
 
-        <div class="card" id="projects">
+            <div class="photo">
+                <img src="photo.png" alt="Tanushree">
+            </div>
+        </section>
+
+        <!-- PORTFOLIO CARDS -->
+        <section class="cards">
+
+            <!-- ABOUT -->
+            <div class="card" id="about"
+                 data-search="about me personal profile">
+                <h2>👤 &nbsp; About Me</h2>
+                <p>
+                    I am a passionate Computer Science and Data Science student who enjoys exploring new technologies and solving problems through programming. I am continuously improving my technical skills by working on projects and learning new concepts. I aspire to build innovative solutions and grow as a skilled software professional.
+                </p>
+            </div>
+
+            <!-- SKILLS -->
+            <div class="card" id="skills"
+                 data-search="skills programming technologies C C++ Python HTML CSS JavaScript SQL">
+                <h2>⭐ &nbsp; Skills</h2>
+
+                <div class="skills">
+                    <span>〈/〉 C</span>
+                    <span>⚙️ C++</span>
+                    <span>🐍 Python – Intermediate</span>
+                    <span>🌐 HTML</span>
+                    <span>🎨 CSS</span>
+                    <span>🟨 JavaScript – Basic</span>
+                    <span>🗄️ SQL – Intermediate</span>
+                </div>
+            </div>
+
+            <!-- PROJECTS -->
+<div class="card" id="projects"
+     data-search="projects Techcare Phishing Detection XOR Neural Network">
+
     <h2>📁 &nbsp; Projects</h2>
 
     <div class="project">
@@ -85,46 +126,143 @@
     </div>
 
     <div class="project">
-    <div>
-        <b>Phishing Detection</b>
-        <p>Python</p>
+        <div>
+            <b>Phishing Detection</b>
+            <p>Python</p>
+        </div>
+        <a href="#phishing-details" class="arrow"
+           onclick="togglePhishing(event)">→</a>
     </div>
-    <a href="#phishing-details" class="arrow"
-       onclick="togglePhishing(event)">→</a>
-</div>
+
+    <div class="project">
+        <div>
+            <b>XOR Neural Network</b>
+            <p>Python, Machine Learning</p>
+        </div>
+        <a href="#xor-modal" class="arrow"
+           onclick="toggleXOR(event)">→</a>
     </div>
+
 </div>
 
-        <div class="card" id="contact">
-            <h2>📬 &nbsp; Contact</h2>
+            
+<div class="card" id="certifications">
+    <h2>🏅 Certifications</h2>
 
-            <p>📧 &nbsp; tanushreesjbit@gmail.com</p>
-            <p>
-    🔗 &nbsp;
-    <a href="https://www.linkedin.com/in/tanushree-k-044864338/"
-       target="_blank">
-       LinkedIn
-    </a>
-</p>
-            <p>
-    📂 &nbsp;
-    <a href="https://github.com/TANUSHREE-K-22" target="_blank">
-        GitHub
-    </a>
-</p>
+    <div class="certificate">
+        <div>
+            <b>C++ Certification</b>
+            <p>Programming in C++</p>
+
+            <a href="./Certificate/SKCP088%20(1).pdf"
+               target="_blank"
+               class="certificate-link">
+                📄 View My Certificate →
+            </a>
         </div>
 
-    </section>
-    <!-- Techcare Project Details -->
-<section class="project-details" id="techcare-details">
-    <div class="details-card">
-        <h2>Techcare</h2>
+        <span class="certificate-icon">C++</span>
+    </div>
+</div>
+
+            <!-- HOBBIES -->
+            <div class="card" id="hobbies"
+                 data-search="hobbies interests personal activities">
+
+                <h2>🎯 &nbsp; Hobbies & Interests</h2>
+
+                <p class="muted">
+                    A few things I enjoy outside academics.
+                    Edit these examples to match your actual hobbies.
+                </p>
+
+                <div class="hobby-list">
+                    <span>💃 Dancing</span>
+                    <span>🧩 Problem-solving</span>
+                    <span>📚 Learning new things</span>
+                    <span>🎵 Listening to music</span>
+                </div>
+            </div>
+
+            <!-- EDUCATION JOURNEY -->
+            <div class="card" id="education"
+                 data-search="education journey school higher secondary college BTech CSE Data Science">
+
+                <h2>🎓 &nbsp; Education Journey</h2>
+
+                <div class="timeline">
+
+                    <div class="timeline-item">
+                        <span class="timeline-dot"></span>
+                        <h3>Schooling</h3>
+                        <p><strong>School name:</strong> HOLY ANGEL's HIGH SCHOOL</p>
+                        <p><strong>Year:</strong> 2022</p>
+                    </div>
+
+                    <div class="timeline-item">
+                        <span class="timeline-dot"></span>
+                        <h3>Higher Secondary Education</h3>
+                        <p><strong>Institution:</strong> KLE's Nijalingappa PU College</p>
+                        <p><strong>Year:</strong>2024</p>
+                    </div>
+
+                    <div class="timeline-item">
+                        <span class="timeline-dot"></span>
+                        <h3>B.Tech – CSE (Data Science)</h3>
+                        <p>Currently pursuing 3rd year</p>
+                        <p><strong>College:</strong> SJB Institute of Technology</p>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- CONTACT -->
+            <div class="card" id="contact"
+                 data-search="contact email LinkedIn GitHub">
+
+                <h2>📬 &nbsp; Contact</h2>
+
+                <p>
+                    📧 &nbsp;
+                    <a href="mailto:tanushreesjbit@gmail.com">
+                        tanushreesjbit@gmail.com
+                    </a>
+                </p>
+
+                <p>
+                    🔗 &nbsp;
+                    <a href="https://www.linkedin.com/in/tanushree-k-044864338/"
+                       target="_blank" rel="noopener noreferrer">
+                        LinkedIn
+                    </a>
+                </p>
+
+                <p>
+                    📂 &nbsp;
+                    <a href="https://github.com/TANUSHREE-K-22"
+                       target="_blank" rel="noopener noreferrer">
+                        GitHub
+                    </a>
+                </p>
+            </div>
+
+        </section>
+
+        
+<!-- TECHCARE POPUP -->
+<div class="education-modal" id="techcare-modal" hidden>
+    <div class="education-popup" role="dialog"
+         aria-modal="true" aria-labelledby="techcare-title">
+
+        <button class="education-close"
+                type="button"
+                onclick="closeProjectPopup('techcare-modal')"
+                aria-label="Close Techcare popup">×</button>
+
+        <h2 id="techcare-title">Techcare</h2>
         <h3>Customer Service Management System</h3>
 
-        <p>
-            A C-based application designed to manage customer
-            records, support tickets, device exchanges and feedback.
-        </p>
+        <p>A C-based application designed to manage customer records, support tickets, device exchanges and feedback.</p>
 
         <h3>Key Features</h3>
         <ul>
@@ -143,21 +281,26 @@
             <span>Priority Queue</span>
             <span>Deque</span>
         </div>
-
-        <button onclick="toggleTechcare()" class="close-details">
-            Close Details
-        </button>
     </div>
-</section>
-<section class="project-details" id="phishing-details">
-    <div class="details-card">
-        <h2>Phishing Detection</h2>
+</div>
+
+
+<!-- PHISHING DETECTION POPUP -->
+<div class="education-modal" id="phishing-modal" hidden>
+    <div class="education-popup" role="dialog"
+         aria-modal="true" aria-labelledby="phishing-title">
+
+        <button class="education-close"
+                type="button"
+                onclick="closeProjectPopup('phishing-modal')"
+                aria-label="Close Phishing Detection popup">×</button>
+
+        <h2 id="phishing-title">Phishing Detection</h2>
         <h3>Phishing URL Detection System</h3>
 
         <p>
-            A Python-based application that analyzes URLs using
-            multiple security checks to identify potentially
-            suspicious and phishing websites.
+            A Python-based application that analyzes URLs using multiple
+            security checks to identify potentially suspicious and phishing websites.
         </p>
 
         <h3>Key Features</h3>
@@ -177,20 +320,92 @@
             <span>Regular Expressions</span>
             <span>URL Parsing</span>
         </div>
+    </div>
+</div>
+<!-- XOR BACKPROPAGATION PROJECT -->
+<div class="project">
+    <div>
+        <b>XOR Neural Network</b>
+        <p>Python, Machine Learning</p>
+    </div>
 
-        <button onclick="togglePhishing()" class="close-details">
+    <a href="#xor-modal"
+       class="arrow"
+       onclick="toggleXOR(event)">→</a>
+</div>
+<!-- XOR BACKPROPAGATION PROJECT POPUP -->
+<div class="education-modal" id="xor-modal" hidden>
+
+    <div class="education-popup"
+         role="dialog"
+         aria-modal="true"
+         aria-labelledby="xorTitle">
+
+        <button class="education-close"
+                type="button"
+                onclick="closeProjectPopup('xor-modal')"
+                aria-label="Close popup">×</button>
+
+        <h2 id="xorTitle">XOR Neural Network</h2>
+
+        <h3>Machine Learning Mini Project</h3>
+
+        <p>
+            Implemented a neural network to learn the XOR logic
+            function using the backpropagation algorithm.
+            The network learns patterns through training and
+            predicts the correct XOR output.
+        </p>
+
+        <h3>Key Features</h3>
+        <ul>
+            <li>XOR Dataset Loading and Preprocessing</li>
+            <li>Neural Network Implementation</li>
+            <li>Forward Propagation</li>
+            <li>Backpropagation Algorithm</li>
+            <li>Weight and Bias Updates</li>
+            <li>Final XOR Prediction</li>
+        </ul>
+
+        <h3>Technologies Used</h3>
+
+        <div class="skills">
+            <span>Python</span>
+            <span>NumPy</span>
+            <span>Pandas</span>
+            <span>Matplotlib</span>
+            <span>Scikit-learn</span>
+        </div>
+
+        <h3>Network Architecture</h3>
+        <p>
+            Input Layer: 2 Neurons<br>
+            Hidden Layer: 4 Neurons<br>
+            Output Layer: 1 Neuron
+        </p>
+
+        <h3>Algorithm</h3>
+        <p>Backpropagation with Gradient Descent and Sigmoid Activation.</p>
+
+        <button class="close-details"
+                type="button"
+                onclick="closeProjectPopup('xor-modal')">
             Close Details
         </button>
-    </div>
-</section>
 
-    <!-- Footer -->
+    </div>
+</div>
+
+
+    </main>
+
+    <!-- FOOTER -->
     <footer>
         <span></span>
         © 2026 Tanushree.K &nbsp; | &nbsp; All Rights Reserved
         <span></span>
     </footer>
-<script src="script.js"></script>
-</body>
 
+    <script src="script.js"></script>
+</body>
 </html>
