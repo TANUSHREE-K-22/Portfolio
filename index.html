@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -27,6 +26,7 @@
             <a href="#certifications">Certifications</a>
             <a href="#hobbies">Hobbies</a>
             <a href="#education">Education</a>
+            <a href="#terminal-section">Terminal</a>
             <a href="#contact">Contact</a>
         </nav>
 
@@ -69,12 +69,15 @@
                 <div class="line"></div>
 
                 <p>
-                    A passionate 3rd Year (CSE – Data Science)B.Tech student SJBIT,
+                    A passionate 3rd Year (CSE – Data Science) B.Tech student SJBIT,
                     with a keen interest in Data Structures, Machine Learning
                     and building innovative solutions.
                 </p>
 
-                <a href="#about" class="about-btn">👤 About Me →</a>
+                <div class="hero-actions">
+                    <a href="#about" class="about-btn">👤 About Me →</a>
+                    <a href="resume.html" target="_blank" rel="noopener noreferrer" class="about-btn resume-btn">📄 Resume →</a>
+                </div>
             </div>
 
             <div class="photo">
@@ -111,63 +114,83 @@
             </div>
 
             <!-- PROJECTS -->
-<div class="card" id="projects"
-     data-search="projects Techcare Phishing Detection XOR Neural Network">
+            <div class="card" id="projects"
+                 data-search="projects Techcare Phishing Detection XOR Neural Network">
 
-    <h2>📁 &nbsp; Projects</h2>
+                <h2>📁 &nbsp; Projects</h2>
 
-    <div class="project">
-        <div>
-            <b>Techcare</b>
-            <p>C, Data Structures</p>
-        </div>
-        <a href="#techcare-details" class="arrow"
-           onclick="toggleTechcare(event)">→</a>
-    </div>
+                <div class="project">
+                    <div>
+                        <b>Techcare</b>
+                        <p>C, Data Structures</p>
+                        <div class="case-study-tags">
+                            <span class="cs-badge">Problem: Support Triage</span>
+                            <span class="cs-badge">Approach: BST + Priority Queue</span>
+                            <span class="cs-badge cs-demo">⚡ Live Demo</span>
+                        </div>
+                    </div>
+                    <a href="#techcare-modal" class="arrow"
+                       aria-label="View Techcare details"
+                       onclick="toggleTechcare(event)">→</a>
+                </div>
 
-    <div class="project">
-        <div>
-            <b>Phishing Detection</b>
-            <p>Python</p>
-        </div>
-        <a href="#phishing-details" class="arrow"
-           onclick="togglePhishing(event)">→</a>
-    </div>
+                <div class="project">
+                    <div>
+                        <b>Phishing Detection</b>
+                        <p>Python</p>
+                        <div class="case-study-tags">
+                            <span class="cs-badge">Problem: Malicious URLs</span>
+                            <span class="cs-badge">Approach: 7-Check Heuristic Scoring</span>
+                            <span class="cs-badge cs-demo">⚡ Live Demo</span>
+                        </div>
+                    </div>
+                    <a href="#phishing-modal" class="arrow"
+                       aria-label="View Phishing Detection details"
+                       onclick="togglePhishing(event)">→</a>
+                </div>
 
-    <div class="project">
-        <div>
-            <b>XOR Neural Network</b>
-            <p>Python, Machine Learning</p>
-        </div>
-        <a href="#xor-modal" class="arrow"
-           onclick="toggleXOR(event)">→</a>
-    </div>
+                <div class="project">
+                    <div>
+                        <b>XOR Neural Network</b>
+                        <p>Python, Machine Learning</p>
+                        <div class="case-study-tags">
+                            <span class="cs-badge">Problem: Non-Linear XOR</span>
+                            <span class="cs-badge">Approach: 2-4-1 Backprop + Sigmoid</span>
+                            <span class="cs-badge cs-demo">⚡ Live Demo</span>
+                        </div>
+                    </div>
+                    <a href="#xor-modal" class="arrow"
+                       aria-label="View XOR Neural Network details"
+                       onclick="toggleXOR(event)">→</a>
+                </div>
 
-</div>
+            </div>
 
-            
-<div class="card" id="certifications">
-    <h2>🏅 Certifications</h2>
+            <!-- CERTIFICATIONS -->
+            <div class="card" id="certifications"
+                 data-search="certifications certificate C++ programming">
+                <h2>🏅 Certifications</h2>
 
-    <div class="certificate">
-        <div>
-            <b>C++ Certification</b>
-            <p>Programming in C++</p>
+                <div class="certificate">
+                    <div>
+                        <b>C++ Certification</b>
+                        <p>Programming in C++</p>
 
-            <a href="./Certificate/SKCP088%20(1).pdf"
-               target="_blank"
-               class="certificate-link">
-                📄 View My Certificate →
-            </a>
-        </div>
+                        <a href="./Certificate/SKCP088%20(1).pdf"
+                           target="_blank"
+                           rel="noopener noreferrer"
+                           class="certificate-link">
+                            📄 View My Certificate →
+                        </a>
+                    </div>
 
-        <span class="certificate-icon">C++</span>
-    </div>
-</div>
+                    <span class="certificate-icon">C++</span>
+                </div>
+            </div>
 
             <!-- HOBBIES -->
             <div class="card" id="hobbies"
-                 data-search="hobbies interests personal activities">
+                 data-search="hobbies interests personal activities dancing problem solving music">
 
                 <h2>🎯 &nbsp; Hobbies & Interests</h2>
 
@@ -186,7 +209,7 @@
 
             <!-- EDUCATION JOURNEY -->
             <div class="card" id="education"
-                 data-search="education journey school higher secondary college BTech CSE Data Science">
+                 data-search="education journey school higher secondary college BTech CSE Data Science SJBIT KLE Holy Angel">
 
                 <h2>🎓 &nbsp; Education Journey</h2>
 
@@ -203,7 +226,7 @@
                         <span class="timeline-dot"></span>
                         <h3>Higher Secondary Education</h3>
                         <p><strong>Institution:</strong> KLE's Nijalingappa PU College</p>
-                        <p><strong>Year:</strong>2024</p>
+                        <p><strong>Year:</strong> 2024</p>
                     </div>
 
                     <div class="timeline-item">
@@ -216,7 +239,276 @@
                 </div>
             </div>
 
-            <!-- CONTACT -->
+        </section>
+
+        <!-- TECHCARE POPUP -->
+        <div class="education-modal project-modal" id="techcare-modal" hidden>
+            <div class="education-popup" role="dialog"
+                 aria-modal="true" aria-labelledby="techcare-title">
+
+                <button class="education-close"
+                        type="button"
+                        onclick="closeProjectPopup('techcare-modal')"
+                        aria-label="Close Techcare popup">×</button>
+
+                <h2 id="techcare-title">Techcare</h2>
+                <h3>Customer Service Management System</h3>
+
+                <p>A C-based application designed to manage customer records, support tickets, device exchanges and feedback.</p>
+
+                <h3>Key Features</h3>
+                <ul>
+                    <li>Customer Registration and Management</li>
+                    <li>Priority-Based Ticket Handling</li>
+                    <li>Device Exchange Management</li>
+                    <li>Resolved Ticket History</li>
+                    <li>Customer Feedback System</li>
+                </ul>
+
+                <h3>Data Structures Used</h3>
+                <div class="skills">
+                    <span>Binary Search Tree</span>
+                    <span>Stack</span>
+                    <span>Linked List</span>
+                    <span>Priority Queue</span>
+                    <span>Deque</span>
+                </div>
+
+                <div class="notebook-case">
+                    <div class="notebook-cell-header">In [1]: Case Study — Mini-Notebook</div>
+                    <div class="notebook-grid">
+                        <div><strong>Problem:</strong> Unordered support queues delay urgent customer device issues.</div>
+                        <div><strong>Approach:</strong> Modeled records with BST, Priority Queue, Stack, Linked List &amp; Deque in C.</div>
+                        <div><strong>Result:</strong> O(1) highest-priority dispatch &amp; structured resolved-ticket history.</div>
+                    </div>
+                </div>
+
+                <div class="demo-box">
+                    <h3>⚡ Live Priority Queue Simulator</h3>
+                    <div class="demo-controls">
+                        <input type="text" id="tc-issue" placeholder="Issue (e.g. Battery replacement)" maxlength="45">
+                        <select id="tc-priority" aria-label="Ticket priority">
+                            <option value="1">High (P1)</option>
+                            <option value="2" selected>Medium (P2)</option>
+                            <option value="3">Low (P3)</option>
+                        </select>
+                        <button type="button" class="demo-btn" id="tc-add">Add Ticket</button>
+                        <button type="button" class="demo-btn demo-btn-outline" id="tc-resolve">Resolve Next</button>
+                    </div>
+                    <div class="demo-status-row">
+                        <span id="tc-queue-count">Active Queue: 2</span>
+                        <span id="tc-resolved-count">Resolved Stack: 0</span>
+                    </div>
+                    <div id="tc-queue-list" class="demo-list"></div>
+                    <p id="tc-last-resolved" class="demo-note"></p>
+                    <div id="tc-feedback-bar" class="tc-feedback-bar" hidden>
+                        <span>Rate resolution:</span>
+                        <div class="tc-stars" role="group" aria-label="Rate resolved ticket">
+                            <button type="button" data-tc-star="1">★</button>
+                            <button type="button" data-tc-star="2">★</button>
+                            <button type="button" data-tc-star="3">★</button>
+                            <button type="button" data-tc-star="4">★</button>
+                            <button type="button" data-tc-star="5">★</button>
+                        </div>
+                        <span id="tc-feedback-status" class="tc-feedback-status"></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- PHISHING DETECTION POPUP -->
+        <div class="education-modal project-modal" id="phishing-modal" hidden>
+            <div class="education-popup" role="dialog"
+                 aria-modal="true" aria-labelledby="phishing-title">
+
+                <button class="education-close"
+                        type="button"
+                        onclick="closeProjectPopup('phishing-modal')"
+                        aria-label="Close Phishing Detection popup">×</button>
+
+                <h2 id="phishing-title">Phishing Detection</h2>
+                <h3>Phishing URL Detection System</h3>
+
+                <p>
+                    A Python-based application that analyzes URLs using multiple
+                    security checks to identify potentially suspicious and phishing websites.
+                </p>
+
+                <h3>Key Features</h3>
+                <ul>
+                    <li>HTTPS Security Checking</li>
+                    <li>IP Address Detection</li>
+                    <li>Suspicious Keyword Detection</li>
+                    <li>Fake Brand Usage Detection</li>
+                    <li>Suspicious Domain Extension Detection</li>
+                    <li>URL Length and Special Character Analysis</li>
+                    <li>Risk Score-Based Classification</li>
+                </ul>
+
+                <h3>Technologies Used</h3>
+                <div class="skills">
+                    <span>Python</span>
+                    <span>Regular Expressions</span>
+                    <span>URL Parsing</span>
+                </div>
+
+                <div class="notebook-case">
+                    <div class="notebook-cell-header">In [2]: Case Study — Mini-Notebook</div>
+                    <div class="notebook-grid">
+                        <div><strong>Problem:</strong> Phishing URLs mimic trusted brands using deceptive domains &amp; tokens.</div>
+                        <div><strong>Approach:</strong> Multi-rule URL parser + regex checks producing a weighted risk score.</div>
+                        <div><strong>Result:</strong> Instant classification into Safe, Suspicious, or High Phishing Risk.</div>
+                    </div>
+                </div>
+
+                <div class="demo-box">
+                    <h3>⚡ Live Phishing URL Analyzer</h3>
+                    <div class="demo-presets">
+                        <button type="button" class="demo-preset" data-url="https://github.com/TANUSHREE-K-22">Try Safe URL</button>
+                        <button type="button" class="demo-preset" data-url="http://paypa1-secure-login.xyz/verify-account">Try Phishing URL</button>
+                        <button type="button" class="demo-preset" data-url="http://192.168.1.45/login/update-bank">Try IP URL</button>
+                    </div>
+                    <div class="demo-controls">
+                        <input type="text" id="phish-url-input" value="http://paypa1-secure-login.xyz/verify-account" placeholder="Enter any URL to test..." aria-label="URL to analyze">
+                        <button type="button" class="demo-btn" id="phish-analyze-btn">Analyze URL</button>
+                    </div>
+                    <div class="risk-meter-wrap">
+                        <div class="risk-meter-bar"><div id="phish-risk-fill" class="risk-meter-fill"></div></div>
+                        <span id="phish-risk-label" class="risk-label">Ready</span>
+                    </div>
+                    <ul id="phish-checks-list" class="demo-checks"></ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- XOR BACKPROPAGATION PROJECT POPUP -->
+        <div class="education-modal project-modal" id="xor-modal" hidden>
+
+            <div class="education-popup"
+                 role="dialog"
+                 aria-modal="true"
+                 aria-labelledby="xorTitle">
+
+                <button class="education-close"
+                        type="button"
+                        onclick="closeProjectPopup('xor-modal')"
+                        aria-label="Close popup">×</button>
+
+                <h2 id="xorTitle">XOR Neural Network</h2>
+
+                <h3>Machine Learning Mini Project</h3>
+
+                <p>
+                    Implemented a neural network to learn the XOR logic
+                    function using the backpropagation algorithm.
+                    The network learns patterns through training and
+                    predicts the correct XOR output.
+                </p>
+
+                <h3>Key Features</h3>
+                <ul>
+                    <li>XOR Dataset Loading and Preprocessing</li>
+                    <li>Neural Network Implementation</li>
+                    <li>Forward Propagation</li>
+                    <li>Backpropagation Algorithm</li>
+                    <li>Weight and Bias Updates</li>
+                    <li>Final XOR Prediction</li>
+                </ul>
+
+                <h3>Technologies Used</h3>
+
+                <div class="skills">
+                    <span>Python</span>
+                    <span>NumPy</span>
+                    <span>Pandas</span>
+                    <span>Matplotlib</span>
+                    <span>Scikit-learn</span>
+                </div>
+
+                <h3>Network Architecture</h3>
+                <p>
+                    Input Layer: 2 Neurons<br>
+                    Hidden Layer: 4 Neurons<br>
+                    Output Layer: 1 Neuron
+                </p>
+
+                <h3>Algorithm</h3>
+                <p>Backpropagation with Gradient Descent and Sigmoid Activation.</p>
+
+                <div class="notebook-case">
+                    <div class="notebook-cell-header">In [3]: Case Study — Mini-Notebook</div>
+                    <div class="notebook-grid">
+                        <div><strong>Problem:</strong> XOR is not linearly separable, so single-layer perceptrons fail.</div>
+                        <div><strong>Approach:</strong> 2-4-1 MLP trained with Backpropagation, Gradient Descent &amp; Sigmoid.</div>
+                        <div><strong>Result:</strong> Converges to &lt;0.01 MSE loss and learns 100% accurate XOR truth table.</div>
+                    </div>
+                </div>
+
+                <div class="demo-box">
+                    <h3>⚡ Live XOR Neural Network Playground</h3>
+                    <div class="xor-controls-row">
+                        <div class="xor-toggles">
+                            <span>Input A:</span>
+                            <button type="button" class="demo-btn xor-bit" id="xor-a" data-bit="1">1</button>
+                            <span>Input B:</span>
+                            <button type="button" class="demo-btn xor-bit" id="xor-b" data-bit="0">0</button>
+                        </div>
+                        <button type="button" class="demo-btn demo-btn-outline" id="xor-retrain">Retrain Network (5000 Epochs)</button>
+                    </div>
+                    <div class="xor-readout">
+                        <div>Raw Output: <strong id="xor-raw">0.95</strong></div>
+                        <div>Predicted: <strong id="xor-pred">1</strong></div>
+                        <div>Expected XOR: <strong id="xor-expected">1</strong></div>
+                        <div>MSE Loss: <strong id="xor-loss">0.002</strong></div>
+                    </div>
+                    <div id="xor-truth-table" class="xor-truth-grid"></div>
+                </div>
+
+                <button class="close-details"
+                        type="button"
+                        onclick="closeProjectPopup('xor-modal')">
+                    Close Details
+                </button>
+
+            </div>
+        </div>
+
+        <!-- DEVELOPER TERMINAL -->
+        <section id="terminal-section" class="terminal-section"
+                 data-search="terminal developer cli commands interactive">
+            <h2>Developer Terminal</h2>
+            <p class="terminal-subtitle">
+                Explore my portfolio through commands.
+            </p>
+
+            <div class="terminal-box">
+                <div class="terminal-header">
+                    <div class="terminal-dots">
+                        <span></span><span></span><span></span>
+                    </div>
+                    <span>tanushree@portfolio:~</span>
+                </div>
+
+                <div id="terminal-output" class="terminal-output" aria-live="polite">
+                    <p>Welcome to Tanushree's Developer Terminal!</p>
+                    <p>Type <span>help</span> to see available commands.</p>
+                </div>
+
+                <div class="terminal-input-line">
+                    <span>visitor@portfolio:~$</span>
+                    <input
+                        type="text"
+                        id="terminal-input"
+                        placeholder="Enter a command..."
+                        autocomplete="off"
+                        aria-label="Developer terminal command input"
+                    >
+                </div>
+            </div>
+        </section>
+
+        <!-- CONTACT -->
+        <section class="cards contact-last-section">
             <div class="card" id="contact"
                  data-search="contact email LinkedIn GitHub">
 
@@ -244,148 +536,74 @@
                         GitHub
                     </a>
                 </p>
-            </div>
 
+                <p>
+                    📄 &nbsp;
+                    <a href="resume.html"
+                       target="_blank" rel="noopener noreferrer">
+                        View / Download Resume
+                    </a>
+                </p>
+            </div>
         </section>
 
-        
-<!-- TECHCARE POPUP -->
-<div class="education-modal" id="techcare-modal" hidden>
-    <div class="education-popup" role="dialog"
-         aria-modal="true" aria-labelledby="techcare-title">
+        <!-- VISITOR FEEDBACK (LAST SECTION) -->
+        <section class="cards feedback-section-wrap">
+            <div class="card feedback-card" id="feedback"
+                 data-search="feedback review rating comment portfolio">
+                <div class="feedback-header-row">
+                    <div>
+                        <h2>💬 &nbsp; Portfolio Feedback</h2>
+                        <p class="muted">Visited the portfolio? Share a quick rating or suggestion!</p>
+                    </div>
+                    <div class="feedback-score-pill" id="feedbackScorePill">
+                        <span class="score-star">★</span>
+                        <span id="feedbackAvgText">Rate Me</span>
+                        <span id="feedbackCountText" class="score-count">(0)</span>
+                    </div>
+                </div>
 
-        <button class="education-close"
-                type="button"
-                onclick="closeProjectPopup('techcare-modal')"
-                aria-label="Close Techcare popup">×</button>
+                <div class="feedback-layout">
+                    <form id="feedbackForm" class="feedback-form" novalidate>
+                        <div class="star-rating-row">
+                            <div class="star-group" id="feedbackStars" role="radiogroup" aria-label="Portfolio star rating">
+                                <button type="button" class="star-btn active" data-value="1" aria-label="1 star">★</button>
+                                <button type="button" class="star-btn active" data-value="2" aria-label="2 stars">★</button>
+                                <button type="button" class="star-btn active" data-value="3" aria-label="3 stars">★</button>
+                                <button type="button" class="star-btn active" data-value="4" aria-label="4 stars">★</button>
+                                <button type="button" class="star-btn active" data-value="5" aria-label="5 stars">★</button>
+                            </div>
+                            <span id="starMoodLabel" class="star-mood">Outstanding! 🌟</span>
+                        </div>
 
-        <h2 id="techcare-title">Techcare</h2>
-        <h3>Customer Service Management System</h3>
+                        <div class="feedback-tags" id="feedbackTags">
+                            <button type="button" class="fb-tag" data-tag="✨ Clean Design">✨ Clean Design</button>
+                            <button type="button" class="fb-tag" data-tag="🚀 Great Projects">🚀 Great Projects</button>
+                            <button type="button" class="fb-tag" data-tag="🧠 Impressive ML">🧠 Impressive ML</button>
+                            <button type="button" class="fb-tag" data-tag="💻 Cool Terminal">💻 Cool Terminal</button>
+                            <button type="button" class="fb-tag" data-tag="🤖 Helpful AI Bot">🤖 Helpful AI Bot</button>
+                        </div>
 
-        <p>A C-based application designed to manage customer records, support tickets, device exchanges and feedback.</p>
+                        <div class="feedback-inputs-row">
+                            <input type="text" id="fbName" placeholder="Your Name *" maxlength="40" required aria-label="Your name">
+                            <input type="text" id="fbRole" placeholder="Role / Company (optional)" maxlength="45" aria-label="Your role or company">
+                        </div>
 
-        <h3>Key Features</h3>
-        <ul>
-            <li>Customer Registration and Management</li>
-            <li>Priority-Based Ticket Handling</li>
-            <li>Device Exchange Management</li>
-            <li>Resolved Ticket History</li>
-            <li>Customer Feedback System</li>
-        </ul>
+                        <textarea id="fbMessage" rows="3" placeholder="Write your feedback or suggestion..." maxlength="260" required aria-label="Your feedback message"></textarea>
 
-        <h3>Data Structures Used</h3>
-        <div class="skills">
-            <span>Binary Search Tree</span>
-            <span>Stack</span>
-            <span>Linked List</span>
-            <span>Priority Queue</span>
-            <span>Deque</span>
-        </div>
-    </div>
-</div>
+                        <div class="feedback-submit-row">
+                            <button type="submit" class="about-btn feedback-submit-btn">✨ Submit Feedback →</button>
+                            <span id="fbFormMsg" class="fb-form-msg" aria-live="polite"></span>
+                        </div>
+                    </form>
 
-
-<!-- PHISHING DETECTION POPUP -->
-<div class="education-modal" id="phishing-modal" hidden>
-    <div class="education-popup" role="dialog"
-         aria-modal="true" aria-labelledby="phishing-title">
-
-        <button class="education-close"
-                type="button"
-                onclick="closeProjectPopup('phishing-modal')"
-                aria-label="Close Phishing Detection popup">×</button>
-
-        <h2 id="phishing-title">Phishing Detection</h2>
-        <h3>Phishing URL Detection System</h3>
-
-        <p>
-            A Python-based application that analyzes URLs using multiple
-            security checks to identify potentially suspicious and phishing websites.
-        </p>
-
-        <h3>Key Features</h3>
-        <ul>
-            <li>HTTPS Security Checking</li>
-            <li>IP Address Detection</li>
-            <li>Suspicious Keyword Detection</li>
-            <li>Fake Brand Usage Detection</li>
-            <li>Suspicious Domain Extension Detection</li>
-            <li>URL Length and Special Character Analysis</li>
-            <li>Risk Score-Based Classification</li>
-        </ul>
-
-        <h3>Technologies Used</h3>
-        <div class="skills">
-            <span>Python</span>
-            <span>Regular Expressions</span>
-            <span>URL Parsing</span>
-        </div>
-    </div>
-</div>
-
-<!-- XOR BACKPROPAGATION PROJECT POPUP -->
-<div class="education-modal" id="xor-modal" hidden>
-
-    <div class="education-popup"
-         role="dialog"
-         aria-modal="true"
-         aria-labelledby="xorTitle">
-
-        <button class="education-close"
-                type="button"
-                onclick="closeProjectPopup('xor-modal')"
-                aria-label="Close popup">×</button>
-
-        <h2 id="xorTitle">XOR Neural Network</h2>
-
-        <h3>Machine Learning Mini Project</h3>
-
-        <p>
-            Implemented a neural network to learn the XOR logic
-            function using the backpropagation algorithm.
-            The network learns patterns through training and
-            predicts the correct XOR output.
-        </p>
-
-        <h3>Key Features</h3>
-        <ul>
-            <li>XOR Dataset Loading and Preprocessing</li>
-            <li>Neural Network Implementation</li>
-            <li>Forward Propagation</li>
-            <li>Backpropagation Algorithm</li>
-            <li>Weight and Bias Updates</li>
-            <li>Final XOR Prediction</li>
-        </ul>
-
-        <h3>Technologies Used</h3>
-
-        <div class="skills">
-            <span>Python</span>
-            <span>NumPy</span>
-            <span>Pandas</span>
-            <span>Matplotlib</span>
-            <span>Scikit-learn</span>
-        </div>
-
-        <h3>Network Architecture</h3>
-        <p>
-            Input Layer: 2 Neurons<br>
-            Hidden Layer: 4 Neurons<br>
-            Output Layer: 1 Neuron
-        </p>
-
-        <h3>Algorithm</h3>
-        <p>Backpropagation with Gradient Descent and Sigmoid Activation.</p>
-
-        <button class="close-details"
-                type="button"
-                onclick="closeProjectPopup('xor-modal')">
-            Close Details
-        </button>
-
-    </div>
-</div>
-
+                    <div class="feedback-wall-wrap">
+                        <h3>Recent Feedback</h3>
+                        <div id="feedbackWall" class="feedback-wall"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
 
     </main>
 
@@ -395,6 +613,58 @@
         © 2026 Tanushree.K &nbsp; | &nbsp; All Rights Reserved
         <span></span>
     </footer>
+
+    <!-- ASK MY PORTFOLIO AI BOT BUTTON -->
+    <button id="chat-toggle" class="chat-toggle"
+            type="button"
+            title="Ask Me AI Bot"
+            aria-label="Open Ask Me AI Bot"
+            aria-expanded="false">
+        ✦
+        <span class="chat-badge">AI</span>
+    </button>
+
+    <!-- AI CHAT ASSISTANT -->
+    <div id="chat-widget" class="chat-widget" role="dialog" aria-label="Ask Me AI Bot">
+        <div class="chat-header">
+            <div>
+                <h3>Ask Me AI Bot</h3>
+                <small>Tanushree's AI Portfolio Assistant</small>
+            </div>
+
+            <button id="chat-close" type="button" aria-label="Close chat">×</button>
+        </div>
+
+        <div id="chat-messages" class="chat-messages">
+            <div class="bot-message">
+                Hi! 👋 I'm Tanushree's AI portfolio assistant.
+                Ask me about her skills, projects, education, certifications, hobbies or contact details!
+            </div>
+        </div>
+
+        <div class="chat-suggestions">
+            <button type="button" data-question="Summarize Tanushree's portfolio">Summary</button>
+            <button type="button" data-question="Show me your resume">Resume</button>
+            <button type="button" data-question="What are your skills?">Skills</button>
+            <button type="button" data-question="Tell me about your projects">Projects</button>
+            <button type="button" data-question="What is your education?">Education</button>
+            <button type="button" data-question="How can I contact Tanushree?">Contact</button>
+            <button type="button" id="chat-copy-email" data-action="copy-email">📋 Copy Email</button>
+        </div>
+
+        <div class="chat-input-area">
+            <input
+                type="text"
+                id="chat-input"
+                placeholder="Ask AI or use mic..."
+                aria-label="Ask Tanushree's AI portfolio assistant"
+            >
+            <button id="chat-voice" type="button" title="Voice input" aria-label="Speak your question">🎤</button>
+            <button id="chat-send" type="button" aria-label="Send message">➤</button>
+        </div>
+    </div>
+
+    <div id="portfolio-toast" class="portfolio-toast" role="status" aria-live="polite" hidden></div>
 
     <script src="script.js"></script>
 </body>
