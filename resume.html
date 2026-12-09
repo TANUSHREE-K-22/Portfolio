@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tanushree K | Resume</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background: radial-gradient(ellipse 80% 30% at 50% 0%, rgba(91, 0, 150, 0.55), transparent 75%), #07040d;
+            color: #1f192b;
+            min-height: 100vh;
+            padding: 24px 16px 48px;
+        }
+
+        .toolbar {
+            max-width: 840px;
+            margin: 0 auto 18px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .toolbar-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 18px;
+            border-radius: 25px;
+            font-size: 14px;
+            font-weight: 600;
+            text-decoration: none;
+            cursor: pointer;
+            transition: 0.25s ease;
+        }
+
+        .back-btn {
+            background: rgba(170, 125, 210, 0.14);
+            color: #e6d6fa;
+            border: 1px solid rgba(190, 145, 230, 0.35);
+        }
+
+        .back-btn:hover {
+            background: rgba(190, 145, 230, 0.28);
+        }
+
+        .print-btn {
+            background: #c9a5f5;
+            color: #160d20;
+            border: 1px solid #c9a5f5;
+        }
+
+        .print-btn:hover {
+            filter: brightness(1.08);
+            transform: translateY(-1px);
+        }
+
+        .resume-page {
+            max-width: 840px;
+            margin: 0 auto;
+            background: #ffffff;
+            color: #1e1828;
+            padding: 42px 48px;
+            border-radius: 12px;
+            box-shadow: 0 18px 45px rgba(0, 0, 0, 0.45);
+            line-height: 1.55;
+        }
+
+        .resume-header {
+            border-bottom: 2px solid #7545a6;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+        }
+
+        .resume-header h1 {
+            font-size: 30px;
+            color: #2b1844;
+            letter-spacing: 0.4px;
+        }
+
+        .resume-role {
+            font-size: 15px;
+            font-weight: 600;
+            color: #68418d;
+            margin-top: 4px;
+        }
+
+        .resume-contact {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px 18px;
+            margin-top: 10px;
+            font-size: 13.5px;
+            color: #463c54;
+        }
+
+        .resume-contact a {
+            color: #5b3486;
+            text-decoration: none;
+        }
+
+        .resume-contact a:hover {
+            text-decoration: underline;
+        }
+
+        .section {
+            margin-bottom: 18px;
+        }
+
+        .section:last-child {
+            margin-bottom: 0;
+        }
+
+        .section-title {
+            font-size: 14px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: #5b3486;
+            border-bottom: 1px solid #dfd3ee;
+            padding-bottom: 4px;
+            margin-bottom: 10px;
+        }
+
+        .summary-text {
+            font-size: 14px;
+            color: #2e2639;
+        }
+
+        .item {
+            margin-bottom: 12px;
+        }
+
+        .item:last-child {
+            margin-bottom: 0;
+        }
+
+        .item-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .item-title {
+            font-size: 15px;
+            font-weight: 700;
+            color: #1f172b;
+        }
+
+        .item-meta {
+            font-size: 13px;
+            font-weight: 600;
+            color: #68418d;
+        }
+
+        .item-sub {
+            font-size: 13.5px;
+            color: #4d425c;
+            margin-top: 2px;
+        }
+
+        ul.bullets {
+            margin-top: 5px;
+            padding-left: 18px;
+            font-size: 13.5px;
+            color: #2e2639;
+        }
+
+        ul.bullets li {
+            margin-bottom: 3px;
+        }
+
+        .skills-grid {
+            display: grid;
+            gap: 6px;
+            font-size: 13.5px;
+            color: #2e2639;
+        }
+
+        .skills-grid strong {
+            color: #1f172b;
+        }
+
+        .cert-link {
+            color: #5b3486;
+            font-size: 13px;
+            font-weight: 600;
+            text-decoration: none;
+        }
+
+        .cert-link:hover {
+            text-decoration: underline;
+        }
+
+        @media (max-width: 640px) {
+            .resume-page {
+                padding: 26px 20px;
+            }
+
+            .resume-header h1 {
+                font-size: 25px;
+            }
+        }
+
+        @page {
+            size: A4;
+            margin: 12mm;
+        }
+
+        @media print {
+            body {
+                background: #ffffff;
+                padding: 0;
+            }
+
+            .no-print {
+                display: none !important;
+            }
+
+            .resume-page {
+                max-width: 100%;
+                padding: 0;
+                border-radius: 0;
+                box-shadow: none;
+            }
+
+            a {
+                color: #1f172b !important;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="toolbar no-print">
+        <a href="index.html" class="toolbar-btn back-btn">← Back to Portfolio</a>
+        <button type="button" class="toolbar-btn print-btn" onclick="window.print()">
+            🖨️ Download / Print PDF
+        </button>
+    </div>
+
+    <article class="resume-page">
+        <header class="resume-header">
+            <h1>Tanushree K</h1>
+            <p class="resume-role">Aspiring Data Science Engineer | B.Tech – CSE (Data Science), 3rd Year</p>
+            <div class="resume-contact">
+                <span>📧 <a href="mailto:tanushreesjbit@gmail.com">tanushreesjbit@gmail.com</a></span>
+                <span>🔗 <a href="https://www.linkedin.com/in/tanushree-k-044864338/" target="_blank" rel="noopener noreferrer">linkedin.com/in/tanushree-k-044864338</a></span>
+                <span>📂 <a href="https://github.com/TANUSHREE-K-22" target="_blank" rel="noopener noreferrer">github.com/TANUSHREE-K-22</a></span>
+            </div>
+        </header>
+
+        <section class="section">
+            <h2 class="section-title">Profile Summary</h2>
+            <p class="summary-text">
+                Passionate 3rd Year Computer Science &amp; Engineering (Data Science) student at SJB Institute of Technology
+                with a strong interest in Data Structures, Machine Learning, and software problem-solving. Continuously
+                building technical skills through hands-on academic and mini projects to develop innovative solutions and
+                grow as a software and data science professional.
+            </p>
+        </section>
+
+        <section class="section">
+            <h2 class="section-title">Education</h2>
+
+            <div class="item">
+                <div class="item-head">
+                    <span class="item-title">B.Tech in Computer Science &amp; Engineering (Data Science)</span>
+                    <span class="item-meta">3rd Year (Pursuing)</span>
+                </div>
+                <p class="item-sub">SJB Institute of Technology (SJBIT)</p>
+            </div>
+
+            <div class="item">
+                <div class="item-head">
+                    <span class="item-title">Higher Secondary Education (PUC)</span>
+                    <span class="item-meta">2024</span>
+                </div>
+                <p class="item-sub">KLE's Nijalingappa PU College</p>
+            </div>
+
+            <div class="item">
+                <div class="item-head">
+                    <span class="item-title">Schooling (High School)</span>
+                    <span class="item-meta">2022</span>
+                </div>
+                <p class="item-sub">HOLY ANGEL's HIGH SCHOOL</p>
+            </div>
+        </section>
+
+        <section class="section">
+            <h2 class="section-title">Technical Skills</h2>
+            <div class="skills-grid">
+                <div><strong>Programming Languages:</strong> C, C++, Python (Intermediate), JavaScript (Basic)</div>
+                <div><strong>Web Technologies:</strong> HTML, CSS</div>
+                <div><strong>Databases:</strong> SQL (Intermediate)</div>
+                <div><strong>Core &amp; ML Libraries:</strong> Data Structures (BST, Stack, Linked List, Priority Queue, Deque), Machine Learning, NumPy, Pandas, Matplotlib, Scikit-learn, Regular Expressions</div>
+            </div>
+        </section>
+
+        <section class="section">
+            <h2 class="section-title">Projects</h2>
+
+            <div class="item">
+                <div class="item-head">
+                    <span class="item-title">Techcare — Customer Service Management System</span>
+                    <span class="item-meta">C, Data Structures</span>
+                </div>
+                <ul class="bullets">
+                    <li>Built a C-based application to manage customer records, support tickets, device exchanges, and feedback.</li>
+                    <li>Implemented core workflows using Binary Search Tree, Stack, Linked List, Priority Queue, and Deque for priority-based ticket handling and resolved ticket history.</li>
+                </ul>
+            </div>
+
+            <div class="item">
+                <div class="item-head">
+                    <span class="item-title">Phishing Detection — Phishing URL Detection System</span>
+                    <span class="item-meta">Python, Regex, URL Parsing</span>
+                </div>
+                <ul class="bullets">
+                    <li>Developed a Python security tool that evaluates URLs across multiple checks to flag potentially suspicious and phishing websites.</li>
+                    <li>Implemented HTTPS verification, IP address detection, suspicious keyword &amp; fake brand checks, domain extension inspection, URL character analysis, and risk-score classification.</li>
+                </ul>
+            </div>
+
+            <div class="item">
+                <div class="item-head">
+                    <span class="item-title">XOR Neural Network — Machine Learning Mini Project</span>
+                    <span class="item-meta">Python, NumPy, Pandas, Scikit-learn</span>
+                </div>
+                <ul class="bullets">
+                    <li>Implemented a neural network (2 input, 4 hidden, 1 output neuron) to learn the XOR logic function using forward propagation and backpropagation.</li>
+                    <li>Applied gradient descent with sigmoid activation, weight/bias updates, and data preprocessing/visualization with Pandas and Matplotlib.</li>
+                </ul>
+            </div>
+        </section>
+
+        <section class="section">
+            <h2 class="section-title">Certifications</h2>
+            <div class="item">
+                <div class="item-head">
+                    <span class="item-title">C++ Certification — Programming in C++</span>
+                    <a href="./Certificate/SKCP088%20(1).pdf" target="_blank" rel="noopener noreferrer" class="cert-link no-print">
+                        View Certificate →
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <section class="section">
+            <h2 class="section-title">Interests &amp; Strengths</h2>
+            <p class="summary-text">
+                Problem-solving, Continuous Learning, Dancing, Listening to Music.
+            </p>
+        </section>
+    </article>
+
+</body>
+</html>
