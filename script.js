@@ -1172,14 +1172,40 @@ document.querySelectorAll(".chat-suggestions button").forEach(button => {
         if (resolvedCount) resolvedCount.textContent = "Resolved Stack: " + resolvedStack.length;
     }
 
-    addBtn.addEventListener("click", () => {
-        const text = issueInput ? issueInput.value.trim() : "";
-        const issue = text || "Device diagnostic check";
-        const priority = prioritySelect ? Number(prioritySelect.value) : 2;
-        queue.push({ id: ticketId++, issue, priority });
-        if (issueInput) issueInput.value = "";
-        render();
+    
+addBtn.addEventListener("click", () => {
+
+    const priority = prioritySelect
+        ? Number(prioritySelect.value)
+        : 2;
+
+    // Different default issue for each priority
+    const defaultIssues = {
+        1: "Laptop motherboard failure",
+        2: "Battery replacement request",
+        3: "Software update request"
+    };
+
+    // Use typed issue if provided; otherwise use priority-based issue
+    const typedIssue = issueInput
+        ? issueInput.value.trim()
+        : "";
+
+    const issue = typedIssue || defaultIssues[priority];
+
+    queue.push({
+        id: ticketId++,
+        issue: issue,
+        priority: priority
     });
+
+    if (issueInput) {
+        issueInput.value = "";
+    }
+
+    render();
+});
+
 
     if (issueInput) {
         issueInput.addEventListener("keydown", e => {
@@ -1425,11 +1451,22 @@ document.querySelectorAll(".chat-suggestions button").forEach(button => {
 })();
 
 
+
 /* =================================
    INTERACTIVE PORTFOLIO FEEDBACK WALL
+   SUPABASE DATABASE CONNECTION
 ================================= */
 
 (function initPortfolioFeedback() {
+
+    const SUPABASE_URL = "https://fbyrkusdqauyxcaigxau.supabase.co";
+    const SUPABASE_KEY = "sb_publishable_pqVFNoLOUo8jnIdNmsrDDA_vxS435SD";
+
+    const portfolioSupabase = window.supabase.createClient(
+        SUPABASE_URL,
+        SUPABASE_KEY
+    );
+
     const form = document.getElementById("feedbackForm");
     const starBtns = document.querySelectorAll("#feedbackStars .star-btn");
     const moodLabel = document.getElementById("starMoodLabel");
@@ -1444,7 +1481,6 @@ document.querySelectorAll(".chat-suggestions button").forEach(button => {
 
     if (!form || !wallEl || !nameInput || !msgInput) return;
 
-    const STORAGE_KEY = "tanushree-portfolio-feedback";
     const moods = {
         1: "Needs improvement",
         2: "Fair",
@@ -1456,27 +1492,10 @@ document.querySelectorAll(".chat-suggestions button").forEach(button => {
     let selectedRating = 5;
     const selectedTags = new Set();
 
-    function loadFeedback() {
-        try {
-            const raw = localStorage.getItem(STORAGE_KEY);
-            const parsed = raw ? JSON.parse(raw) : [];
-            return Array.isArray(parsed) ? parsed : [];
-        } catch (_) {
-            return [];
-        }
-    }
-
-    function saveFeedback(items) {
-        try {
-            localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
-        } catch (_) {
-            // Ignore storage quota errors
-        }
-    }
-
     function paintStars(rating, isHover = false) {
         starBtns.forEach(btn => {
             const val = Number(btn.dataset.value);
+
             if (isHover) {
                 btn.classList.toggle("hover", val <= rating);
             } else {
@@ -1484,6 +1503,7 @@ document.querySelectorAll(".chat-suggestions button").forEach(button => {
                 btn.classList.toggle("active", val <= rating);
             }
         });
+
         if (moodLabel) {
             moodLabel.textContent = moods[rating] || "";
         }
@@ -1491,8 +1511,15 @@ document.querySelectorAll(".chat-suggestions button").forEach(button => {
 
     starBtns.forEach(btn => {
         const val = Number(btn.dataset.value);
-        btn.addEventListener("mouseenter", () => paintStars(val, true));
-        btn.addEventListener("mouseleave", () => paintStars(selectedRating, false));
+
+        btn.addEventListener("mouseenter", () => {
+            paintStars(val, true);
+        });
+
+        btn.addEventListener("mouseleave", () => {
+            paintStars(selectedRating, false);
+        });
+
         btn.addEventListener("click", () => {
             selectedRating = val;
             paintStars(selectedRating, false);
@@ -1503,6 +1530,7 @@ document.querySelectorAll(".chat-suggestions button").forEach(button => {
         btn.addEventListener("click", () => {
             const tag = btn.dataset.tag;
             if (!tag) return;
+
             if (selectedTags.has(tag)) {
                 selectedTags.delete(tag);
                 btn.classList.remove("selected");
@@ -1513,16 +1541,38 @@ document.querySelectorAll(".chat-suggestions button").forEach(button => {
         });
     });
 
-    function renderWall() {
-        const items = loadFeedback();
+    async function loadFeedback() {
+        const { data, error } = await portfolioSupabase
+            .from("feedback")
+            .select("name, role, rating, message, tags, created_at")
+            .order("created_at", { ascending: false });
+
+        if (error) {
+            console.error("Feedback loading error:", error);
+            if (formMsg) {
+                formMsg.textContent = "Unable to load feedback. Please refresh.";
+            }
+            return;
+        }
+
+        renderWall(data || []);
+    }
+
+    function renderWall(items) {
         wallEl.innerHTML = "";
 
-        if (countText) countText.textContent = "(" + items.length + ")";
+        if (countText) {
+            countText.textContent = "(" + items.length + ")";
+        }
+
         if (avgText) {
             if (items.length === 0) {
                 avgText.textContent = "Rate Me";
             } else {
-                const avg = items.reduce((s, it) => s + Number(it.rating || 5), 0) / items.length;
+                const avg = items.reduce(
+                    (sum, item) => sum + Number(item.rating || 5), 0
+                ) / items.length;
+
                 avgText.textContent = avg.toFixed(1) + " / 5";
             }
         }
@@ -1530,7 +1580,9 @@ document.querySelectorAll(".chat-suggestions button").forEach(button => {
         if (items.length === 0) {
             const empty = document.createElement("p");
             empty.className = "fb-empty";
-            empty.textContent = "No feedback yet — be the first to rate and share your thoughts! ✨";
+            empty.textContent =
+                "No feedback yet — be the first to rate and share your thoughts! ✨";
+
             wallEl.appendChild(empty);
             return;
         }
@@ -1551,10 +1603,19 @@ document.querySelectorAll(".chat-suggestions button").forEach(button => {
 
             const meta = document.createElement("div");
             meta.className = "fb-author-meta";
+
             const strong = document.createElement("strong");
-            strong.textContent = item.name;
+            strong.textContent = item.name || "Visitor";
+
             const small = document.createElement("small");
-            small.textContent = item.role ? item.role + " · " + item.date : item.date;
+            const date = item.created_at
+                ? new Date(item.created_at).toLocaleDateString()
+                : "";
+
+            small.textContent = item.role
+                ? item.role + " · " + date
+                : date;
+
             meta.appendChild(strong);
             meta.appendChild(small);
 
@@ -1563,15 +1624,20 @@ document.querySelectorAll(".chat-suggestions button").forEach(button => {
 
             const stars = document.createElement("span");
             stars.className = "fb-stars-display";
-            const r = Math.max(1, Math.min(5, Number(item.rating || 5)));
-            stars.textContent = "★".repeat(r) + "☆".repeat(5 - r);
+
+            const rating = Math.max(
+                1, Math.min(5, Number(item.rating || 5))
+            );
+
+            stars.textContent =
+                "★".repeat(rating) + "☆".repeat(5 - rating);
 
             top.appendChild(author);
             top.appendChild(stars);
 
             const body = document.createElement("p");
             body.className = "fb-item-text";
-            body.textContent = item.message;
+            body.textContent = item.message || "";
 
             card.appendChild(top);
             card.appendChild(body);
@@ -1579,11 +1645,13 @@ document.querySelectorAll(".chat-suggestions button").forEach(button => {
             if (Array.isArray(item.tags) && item.tags.length > 0) {
                 const tagRow = document.createElement("div");
                 tagRow.className = "fb-item-tags";
-                item.tags.forEach(t => {
+
+                item.tags.forEach(tag => {
                     const pill = document.createElement("span");
-                    pill.textContent = t;
+                    pill.textContent = tag;
                     tagRow.appendChild(pill);
                 });
+
                 card.appendChild(tagRow);
             }
 
@@ -1591,47 +1659,81 @@ document.querySelectorAll(".chat-suggestions button").forEach(button => {
         });
     }
 
-    form.addEventListener("submit", event => {
+    form.addEventListener("submit", async event => {
         event.preventDefault();
+
         const name = nameInput.value.trim();
         const role = roleInput ? roleInput.value.trim() : "";
         const message = msgInput.value.trim();
 
         if (!name || !message) {
-            if (formMsg) formMsg.textContent = "Please enter your name and feedback message.";
+            if (formMsg) {
+                formMsg.textContent =
+                    "Please enter your name and feedback message.";
+            }
             return;
         }
 
+        const submitBtn = form.querySelector('[type="submit"]');
+
+        if (submitBtn) submitBtn.disabled = true;
+
+        if (formMsg) formMsg.textContent = "Submitting your feedback...";
+
         const entry = {
-            name,
-            role,
-            message,
+            name: name,
+            role: role,
+            message: message,
             rating: selectedRating,
-            tags: Array.from(selectedTags),
-            date: new Date().toLocaleDateString()
+            tags: Array.from(selectedTags)
         };
 
-        const items = loadFeedback();
-        items.unshift(entry);
-        saveFeedback(items);
+        try {
+            const { error } = await portfolioSupabase
+                .from("feedback")
+                .insert([entry]);
 
-        nameInput.value = "";
-        if (roleInput) roleInput.value = "";
-        msgInput.value = "";
-        selectedTags.clear();
-        tagBtns.forEach(b => b.classList.remove("selected"));
-        selectedRating = 5;
-        paintStars(5, false);
+            if (error) throw error;
 
-        if (formMsg) {
-            formMsg.textContent = "Thank you for your feedback! ✨";
-            setTimeout(() => { formMsg.textContent = ""; }, 3000);
+            nameInput.value = "";
+            if (roleInput) roleInput.value = "";
+            msgInput.value = "";
+
+            selectedTags.clear();
+            tagBtns.forEach(btn => btn.classList.remove("selected"));
+
+            selectedRating = 5;
+            paintStars(5, false);
+
+            if (formMsg) {
+                formMsg.textContent = "Thank you for your feedback! ✨";
+
+                setTimeout(() => {
+                    formMsg.textContent = "";
+                }, 3000);
+            }
+
+            if (typeof showToast === "function") {
+                showToast("✨ Thank you, " + name + "! Feedback added.");
+            }
+
+            await loadFeedback();
+
+        } catch (error) {
+            console.error("Feedback submission error:", error);
+
+            if (formMsg) {
+                formMsg.textContent =
+                    "Could not submit feedback. Please try again.";
+            }
+
+        } finally {
+            if (submitBtn) submitBtn.disabled = false;
         }
-
-        showToast("✨ Thank you, " + name + "! Feedback added.");
-        renderWall();
     });
 
     paintStars(5, false);
-    renderWall();
+    loadFeedback();
+
 })();
+
